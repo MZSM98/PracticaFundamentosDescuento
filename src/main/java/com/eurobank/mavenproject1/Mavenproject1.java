@@ -19,7 +19,11 @@ public class Mavenproject1 {
             
             cantidadProductos = leerCantidadValida(entrada);
             
-            System.out.println("El Descuento seria de: " + calcularDescuento(montoCompra, cantidadProductos) + "%\n");
+            int porcentajeDescuento = calcularDescuento(montoCompra, cantidadProductos);
+            float importeDescuento = montoCompra * porcentajeDescuento / 100;
+            
+            System.out.println("El Descuento seria de: " + porcentajeDescuento + "%");
+            System.out.println("Importe del descuento: $" + String.format("%.2f", importeDescuento) + "\n");
             
             System.out.println("¿Desea realizar otro calculo? (s/n) para salir ingrese cualquier caracter:");
             continuar = entrada.next().toLowerCase();
@@ -76,7 +80,7 @@ public class Mavenproject1 {
                 
                 esValido = true;
             } else {
-                System.out.println("Error: Debe ingresar un número entero valido. Intente nuevamente.");
+                System.out.println("Error: Debe ingresar un numero entero valido. Intente nuevamente.");
                 entrada.next();
             }
         }
